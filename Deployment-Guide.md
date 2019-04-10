@@ -106,5 +106,26 @@ server {
     }
 }
 ```
+Also add the below config file to enable www.parthgandhi7.com also.
+
+ `sudo nano /etc/nginx/conf.d/www.parthgandhi7.com.conf`
+
+```
+server {
+    listen 80;
+
+    server_name www.parthgandhi7.com;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
 `sudo systemctl restart nginx`
 
