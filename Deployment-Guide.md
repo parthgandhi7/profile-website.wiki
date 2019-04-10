@@ -78,7 +78,7 @@ Some other useful commands:
 ### 8) Start the website
 
 `pm2 start app.js --name="profile-website"`
-### 9) SELinux would prevent the connection as there is no policy allowing the connection. 
+### 9) SELinux would prevent the connection as there is no policy allowing the connection. ([reference](https://unix.stackexchange.com/questions/196907/proxy-nginx-shows-a-bad-gateway-error/198769#198769))
 
 You should be able to just run
 
